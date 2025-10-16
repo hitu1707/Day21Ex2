@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Switch Statement </title>
+</head>
+<body>
+
+<!-- 1. Grade Calculator -->
+<h2>1. Grade Calculator</h2>
+<input type="number" id="score" placeholder="Enter score (0-100)">
+<button onclick="calculateGrade()">Get Grade</button>
+<input type="text" id="gradeResult" readonly placeholder="Grade will appear here">
+
+<script>
+function calculateGrade() {
+    let score = parseInt(document.getElementById('score').value);
+    let grade = "";
+    
+    // Convert score to grade range
+    let gradeRange = Math.floor(score / 10);
+    
+    switch (gradeRange) {
+        case 10:
+        case 9:
+            grade = "A - Excellent";
+            break;
+        case 8:
+            grade = "B - Good";
+            break;
+        case 7:
+            grade = "C - Average";
+            break;
+        case 6:
+            grade = "D - Below Average";
+            break;
+        case 5:
+        case 4:
+        case 3:
+        case 2:
+        case 1:
+        case 0:
+            grade = "F - Fail";
+            break;
+        default:
+            grade = "Invalid score - Enter 0-100";
+            break;
+    }
+    
+    document.getElementById('gradeResult').value = grade;
+}
+</script>
+
+<br><br>
+
+<!-- 2. Even/Odd Checker -->
+<h2>2. Even/Odd Checker</h2>
+<input type="number" id="number" placeholder="Enter a number">
+<button onclick="checkEvenOdd()">Check Even/Odd</button>
+<input type="text" id="evenOddResult" readonly placeholder="Result will appear here">
+
+<script>
+function checkEvenOdd() {
+    let num = parseInt(document.getElementById('number').value);
+    let result = "";
+    
+    if (isNaN(num)) {
+        result = "Please enter a valid number";
+    } else {
+        let remainder = num % 2;
+        
+        switch (remainder) {
+            case 0:
+                result = num + " is Even";
+                break;
+            case 1:
+                result = num + " is not an even";
+                break;
+            default:
+                result = "Error in calculation";
+                break;
+        }
+    }
+    
+    document.getElementById('evenOddResult').value = result;
+}
+</script>
+
+<br><br>
+
+<!-- 3. Positive/Negative/Zero Checker -->
+<h2>3. Positive/Negative/Zero Checker</h2>
+<input type="number" id="numberCheck" placeholder="Enter a number">
+<button onclick="checkPositiveNegative()">Check Number Type</button>
+<input type="text" id="posNegResult" readonly placeholder="Result will appear here">
+
+<script>
+function checkPositiveNegative() {
+    let num = parseFloat(document.getElementById('numberCheck').value);
+    let result = "";
+    
+    if (isNaN(num)) {
+        result = "Please enter a valid number";
+    } else {
+        let type = num > 0 ? "positive" : num < 0 ? "negative" : "zero";
+        
+        switch (type) {
+            case "positive":
+                result = num + " is Positive";
+                break;
+            case "negative":
+                result = num + " is Negative";
+                break;
+            case "zero":
+                result = num + " is Zero";
+                break;
+            default:
+                result = "Error in calculation";
+                break;
+        }
+    }
+    
+    document.getElementById('posNegResult').value = result;
+}
+</script>
+
+<br><br>
+
+<!-- 4. Equal Numbers Checker -->
+<h2>4. Equal Numbers Checker</h2>
+<input type="number" id="num1" placeholder="Enter first number">
+<input type="number" id="num2" placeholder="Enter second number">
+<button onclick="checkEqual()">Check if Equal</button>
+<input type="text" id="equalResult" readonly placeholder="Result will appear here">
+
+<script>
+function checkEqual() {
+    let num1 = parseFloat(document.getElementById('num1').value);
+    let num2 = parseFloat(document.getElementById('num2').value);
+    let result = "";
+    
+    if (isNaN(num1) || isNaN(num2)) {
+        result = "Please enter valid numbers";
+    } else {
+        let comparison = num1 === num2 ? "equal" : num1 > num2 ? "greater" : "smaller";
+        
+        switch (comparison) {
+            case "equal":
+                result = num1 + " and " + num2 + " are Equal";
+                break;
+            case "greater":
+                result = num1 + " is Greater than " + num2;
+                break;
+            case "smaller":
+                result = num1 + " is Smaller than " + num2;
+                break;
+            default:
+                result = "Error in comparison";
+                break;
+        }
+    }
+    
+    document.getElementById('equalResult').value = result;
+}
+</script>
+</body>
+</html>
